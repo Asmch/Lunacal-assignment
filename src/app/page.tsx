@@ -1,65 +1,57 @@
-import Image from "next/image";
+import TabWidget from "@/components/TabWidget";
+import Gallery from "@/components/Gallery";
 
 export default function Home() {
+  const galleryImages = [
+    "/gallery-image-1.svg",
+    "/gallery-image-2.svg",
+    "/gallery-image-3.svg",
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="min-h-screen bg-[#1A1C20] text-white">
+      <div className="max-w-7xl mx-auto md:grid md:grid-cols-2 gap-8 px-8 py-8">
+        {/* Left half (empty on laptop screens) */}
+        <div className="hidden md:block" />
+
+        {/* Right half: focus on the two widgets */}
+        <div className="flex flex-col space-y-8">
+          <TabWidget
+            tabs={["About Me", "Experiences", "Recommended"]}
+            defaultTab="About Me"
+            className=""
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div>
+              <p className="text-gray-300">
+                Hello! I'm Dave, your sales rep here from Salesforce. I've been working at this awesome company for 3 years now.
+              </p>
+              <p className="text-gray-300 mt-4">
+                I was born and raised in Albany, NY & have been living in Santa Carla for the past 10 years my wife Tiffany and my 4 year old twin daughters—Emma and Ella. Both of them are just starting school, so my calendar is usually blocked between 9–10 AM. This is a...
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-300">My professional experiences include:</p>
+              <ul className="list-disc list-inside text-gray-300 mt-4 space-y-2">
+                <li>3 years at Salesforce as a Sales Representative</li>
+                <li>5 years at Oracle in Business Development</li>
+                <li>2 years at Microsoft as a Junior Sales Associate</li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-gray-300">Recommended resources and contacts:</p>
+              <ul className="list-disc list-inside text-gray-300 mt-4 space-y-2">
+                <li>Salesforce CRM Documentation</li>
+                <li>Sales Strategy Playbook</li>
+                <li>Regional Team Contact Directory</li>
+              </ul>
+            </div>
+          </TabWidget>
+
+          <Gallery images={galleryImages} />
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
